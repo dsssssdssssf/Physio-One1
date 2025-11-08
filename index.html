@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فيزيو ون - مركز العلاج الطبيعي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2a6b8f;
+            --secondary-color: #3fb0ac;
+            --accent-color: #f57251;
+            --text-dark: #333;
+            --text-light: #777;
+            --bg-light: #f9f9f9;
+            --bg-dark: #1a1a2e;
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary-color: #3fb0ac;
+            --secondary-color: #2a6b8f;
+            --text-dark: #f9f9f9;
+            --text-light: #ccc;
+            --bg-light: #1a1a2e;
+            --bg-dark: #0d0d1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            transition: var(--transition);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            padding: 20px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Theme Switch */
+        .switch {
+            font-size: 17px;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: inline-block;
+            width: 4em;
+            height: 2.2em;
+            border-radius: 30px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        /* Hide default HTML checkbox */
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        /* The slider */
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #2a2a2a;
+            transition: 0.4s;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 1.2em;
+            width: 1.2em;
+            border-radius: 20px;
+            left: 0.5em;
+            bottom: 0.5em;
+            transition: 0.4s;
+            transition-timing-function: cubic-bezier(0.81, -0.04, 0.38, 1.5);
+            box-shadow: inset 8px -4px 0px 0px #fff;
+        }
+
+        .switch input:checked + .slider {
+            background-color: #00a6ff;
+        }
+
+        .switch input:checked + .slider:before {
+            transform: translateX(1.8em);
+            box-shadow: inset 15px -4px 0px 15px #ffcf48;
+        }
+
+        .star {
+            background-color: #fff;
+            border-radius: 50%;
+            position: absolute;
+            width: 5px;
+            transition: all 0.4s;
+            height: 5px;
+        }
+
+        .star_1 {
+            left: 2.5em;
+            top: 0.5em;
+        }
+
+        .star_2 {
+            left: 2.2em;
+            top: 1.2em;
+        }
+
+        .star_3 {
+            left: 3em;
+            top: 0.9em;
+        }
+
+        .switch input:checked ~ .slider .star {
+            opacity: 0;
+        }
+
+        .cloud {
+            width: 3.5em;
+            position: absolute;
+            bottom: -1.4em;
+            left: -1.1em;
+            opacity: 0;
+            transition: all 0.4s;
+        }
+
+        .switch input:checked ~ .slider .cloud {
+            opacity: 1;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+            position: relative;
+        }
+
+        .logo i {
+            font-size: 50px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(126, 126, 126, 0.85), rgba(180, 180, 180, 0.85)), url('https://scontent.famm3-2.fna.fbcdn.net/v/t39.30808-6/489119736_24359417996980992_8165895926795880754_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeH3EbaPnH7KryB0aEJNZjV3Erq0oIiopQ8SurSgiKilD247VqdNbzDmwFDcBogz-sCFh_-R6Sur5kiJzMwVmTPU&_nc_ohc=GENhDCma_2wQ7kNvwESHpwQ&_nc_oc=Adl0pBdDCpBvS_qGjVR8l2H3w78AVXyJ8ksG4YEpBxLjSAzOHOA7CJ2WBkkfEtPQsL4&_nc_zt=23&_nc_ht=scontent.famm3-2.fna&_nc_gid=Iz6g19Brya8-VQ_Ms9d7Rw&oh=00_Afjp2FVLCaVNtinnaKs2RJhbznJCRu7YysZ9U6DmG9CmkA&oe=691533C3');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        .dark-mode .hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.85)), url('https://scontent.famm3-2.fna.fbcdn.net/v/t39.30808-6/489119736_24359417996980992_8165895926795880754_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeH3EbaPnH7KryB0aEJNZjV3Erq0oIiopQ8SurSgiKilD247VqdNbzDmwFDcBogz-sCFh_-R6Sur5kiJzMwVmTPU&_nc_ohc=GENhDCma_2wQ7kNvwESHpwQ&_nc_oc=Adl0pBdDCpBvS_qGjVR8l2H3w78AVXyJ8ksG4YEpBxLjSAzOHOA7CJ2WBkkfEtPQsL4&_nc_zt=23&_nc_ht=scontent.famm3-2.fna&_nc_gid=Iz6g19Brya8-VQ_Ms9d7Rw&oh=00_Afjp2FVLCaVNtinnaKs2RJhbznJCRu7YysZ9U6DmG9CmkA&oe=691533C3');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 60px 0;
+            background-color: var(--bg-dark);
+            color: white;
+        }
+
+        .dark-mode .services {
+            background-color: #0d0d1a;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Image Gallery */
+        .gallery {
+            padding: 60px 0;
+        }
+
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+
+        .gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .gallery-item {
+            flex: 1 1 300px;
+            max-width: 350px;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* NEW TIMELINE SECTION - UPDATED */
+        .timeline-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #333;
+        }
+
+        .dark-mode .timeline-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 100%);
+        }
+
+        .timeline-title {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .timeline-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            margin: 0 auto;
+        }
+        
+        .dark-mode .timeline-container {
+            background: rgba(37, 37, 77, 0.95);
+            color: white;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+            top: 0;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 10px;
+        }
+        
+        .timeline-item {
+            padding: 15px 30px;
+            position: relative;
+            width: 50%;
+            margin-bottom: 30px;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            right: 0;
+            transform: translateX(-50px);
+        }
+        
+        .timeline-item:nth-child(even) {
+            right: 50%;
+            transform: translateX(50px);
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            border-right: 5px solid var(--primary-color);
+        }
+        
+        .dark-mode .timeline-content {
+            background: #25254d;
+            color: white;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            border-right: none;
+            border-left: 5px solid var(--secondary-color);
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-date {
+            color: var(--secondary-color);
+        }
+        
+        .timeline-title-item {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .dark-mode .timeline-title-item {
+            color: white;
+        }
+        
+        .timeline-desc {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .dark-mode .timeline-desc {
+            color: #ccc;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border: 4px solid white;
+            border-radius: 50%;
+            top: 25px;
+            z-index: 1;
+            box-shadow: 0 0 0 4px rgba(42, 107, 143, 0.2);
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            left: -10px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            right: -10px;
+            background: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(63, 176, 172, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                right: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-right: 70px;
+                padding-left: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                right: 0;
+            }
+            
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-content {
+                border-right: 5px solid var(--secondary-color);
+                border-left: none;
+            }
+        }
+
+        /* Team Section */
+        .team {
+            padding: 60px 0;
+            background-color: var(--bg-dark);
+            color: white;
+        }
+
+        .dark-mode .team {
+            background-color: #0d0d1a;
+        }
+
+        .team-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 5px solid var(--accent-color);
+        }
+
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-member h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .team-member p {
+            color: var(--text-light);
+        }
+
+        /* Promotion Section */
+        .promotion {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+        }
+
+        .promotion-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .promotion-content {
+            flex: 1 1 500px;
+            text-align: right;
+        }
+
+        .promotion-image {
+            flex: 1 1 300px;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .promotion-img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .rating {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: white;
+            color: var(--text-dark);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .dark-mode .rating {
+            background: var(--bg-dark);
+            color: white;
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 5px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+
+        .dark-mode .testimonials {
+            background-color: var(--bg-dark);
+        }
+
+        .testimonials-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .dark-mode .testimonial-card {
+            background-color: #25254d;
+            color: white;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .testimonial-text::before,
+        .testimonial-text::after {
+            content: """;
+            font-size: 3rem;
+            color: var(--accent-color);
+            position: absolute;
+            opacity: 0.3;
+        }
+
+        .testimonial-text::before {
+            top: -20px;
+            left: 0;
+        }
+
+        .testimonial-text::after {
+            content: """;
+            bottom: -40px;
+            right: 0;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            background-color: white;
+            color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Location Section - NEW */
+        .location-section {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+
+        .dark-mode .location-section {
+            background-color: var(--bg-dark);
+        }
+
+        .location-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-size: 2.2rem;
+        }
+
+        .location-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .location-info {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .location-info {
+            background: #25254d;
+            color: white;
+        }
+
+        .location-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        .dark-mode .location-info h3 {
+            color: var(--secondary-color);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(42, 107, 143, 0.05);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .dark-mode .info-item {
+            background: rgba(63, 176, 172, 0.1);
+        }
+
+        .info-item:hover {
+            transform: translateX(5px);
+            background: rgba(42, 107, 143, 0.1);
+        }
+
+        .dark-mode .info-item:hover {
+            background: rgba(63, 176, 172, 0.2);
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .dark-mode .info-content h4 {
+            color: var(--secondary-color);
+        }
+
+        .info-content p {
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .map-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 400px;
+        }
+
+        .dark-mode .map-container {
+            background: #25254d;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .map-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .map-placeholder h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .map-placeholder p {
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .directions-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: var(--transition);
+        }
+
+        .directions-btn:hover {
+            background: white;
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .location-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+        }
+
+        /* Social Media */
+        .social-media {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+        }
+
+        .whatsapp {
+            background-color: #25D366;
+        }
+
+        .facebook {
+            background-color: #3b5998;
+        }
+
+        .instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        /* Footer */
+        footer {
+            padding: 30px 0;
+            text-align: center;
+            background-color: var(--bg-dark);
+            color: white;
+        }
+
+        .contact-info {
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .switch {
+                top: 10px;
+                left: 10px;
+                width: 3.5em;
+                height: 1.9em;
+            }
+            
+            .slider:before {
+                height: 1em;
+                width: 1em;
+                left: 0.4em;
+                bottom: 0.4em;
+            }
+            
+            .switch input:checked + .slider:before {
+                transform: translateX(1.5em);
+            }
+            
+            .social-media {
+                bottom: 20px;
+                top: auto;
+                right: 20px;
+                flex-direction: row;
+                transform: none;
+            }
+            
+            .gallery-item {
+                flex: 1 1 100%;
+            }
+            
+            .promotion-container {
+                flex-direction: column-reverse;
+            }
+            
+            .rating {
+                position: relative;
+                bottom: 0;
+                left: 0;
+                margin-top: 20px;
+            }
+            
+            .hero {
+                padding: 60px 0;
+                background-attachment: scroll;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- زر تبديل الوضع الليلي والنهاري -->
+    <label class="switch">
+        <input checked="true" id="checkbox" type="checkbox" />
+        <span class="slider">
+            <div class="star star_1"></div>
+            <div class="star star_2"></div>
+            <div class="star star_3"></div>
+            <svg viewBox="0 0 16 16" class="cloud_1 cloud">
+                <path
+                    transform="matrix(.77976 0 0 .78395-299.99-418.63)"
+                    fill="#fff"
+                    d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925"
+                ></path>
+            </svg>
+        </span>
+    </label>
+
+    <!-- الشعار واسم المركز -->
+    <header class="hero">
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h1>فيزيو ون</h1>
+                <p class="tagline">مركز متكامل للعلاج الطبيعي وتأهيل الإصابات في الأردن</p>
+            </div>
+            
+            <h2>مرحباً بكم في فيزيو ون</h2>
+            <p>نقدم في مركز فيزيو ون أحدث خدمات العلاج الطبيعي والتأهيل تحت إشراف أفضل الأخصائيين باستخدام equipment متطورة وبرامج علاجية مصممة خصيصاً لكل حالة.</p>
+            <a href="#contact" class="btn">احجز موعدك الآن</a>
+        </div>
+    </header>
+
+    <!-- قسم الخدمات -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">خدماتنا</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-wheelchair"></i>
+                    </div>
+                    <h3>إعادة تأهيل الإصابات</h3>
+                    <p>برامج متخصصة لإعادة تأهيل إصابات المفاصل والعضلات والعمود الفقري.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>العلاج الرياضي</h3>
+                    <p>علاج الإصابات الرياضية وتحسين الأداء الرياضي للرياضيين المحترفين.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>العلاج الطبيعي للكبار</h3>
+                    <p>برامج علاجية مصممة خصيصاً لكبار السن لتحسين الحركة وتقليل الآلام.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- إعلان الخدمة الجديدة -->
+    <section class="promotion">
+        <div class="container">
+            <div class="promotion-container">
+                <div class="promotion-content">
+                    <h2>خدمتنا الجديدة: نقل طبي</h2>
+                    <p>يقدّم مركز فيزيو ون خدمة نقل طبي مخصّصة تهدف إلى ضمان أعلى درجات الراحة والأمان للمرضى خلال انتقالهم من وإلى المركز. يتم تجهيز مركبات النقل بوسائل مساعدة حديثة لتسهيل صعود المرضى ونزولهم، بما في ذلك نظام الرفع المخصص للكراسي المتحركة، مما يجعل الرحلة أكثر سلاسة وملاءمة للأشخاص ذوي الاحتياجات الحركية. تعتمد الخدمة على فريق مدرَّب للتعامل مع الحالات المختلفة، ويجري تنظيم المواعيد بدقة لضمان وصول المرضى دون تأخير. تم تصميم هذه الخدمة لتمنح المريض شعوراً بالطمأنينة طوال الرحلة وتخفف عن عائلته عبء التنقل، مع إمكانية الحجز والاستفسار بسهولة عبر الاتصال المباشر بالمركز.</p>
+
+                </div>
+                <div class="promotion-image">
+                    <img src="https://scontent.famm3-1.fna.fbcdn.net/v/t39.30808-6/484555422_1054786546686571_2100530169551605892_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeG8eFrIADeVJd8Wi4xWRF-5DkgJpU5wdYgOSAmlTnB1iEa5bV-S93GbpXFGchQGVAOd1TLkzyMkOtw0yVWI9oKP&_nc_ohc=1nIYuLjC6vMQ7kNvwFQk2lZ&_nc_oc=AdlKg2VFs_CU6pzGiQ8P2U-aOThnR4njhu26cHEhZR20oBOzkUjFSgtoAX2PJJSSUpk&_nc_zt=23&_nc_ht=scontent.famm3-1.fna&_nc_gid=1Su6mCibCXNiDY0t9lBjzA&oh=00_AfgN4N6UK6FeNErmIfE2YXn8ELN8Gz2M-XYd7LVIyRTbxQ&oe=691531E8" alt="العلاج المائي" class="promotion-img">
+                    <div class="rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>4.5/5 تقييم</p>
+                        <p>من 120 عميل</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض الصور -->
+    <section class="gallery">
+        <div class="container">
+            <h2 class="gallery-title">معرض الصور</h2>
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="https://scontent.famm3-3.fna.fbcdn.net/v/t39.30808-6/476769696_1026490399516186_3565650835800969203_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeH_jOZMYyMYvkPTPbz_WkW_LqbhBxz9r4YupuEHHP2vhrz_2HSl5k4Ex9H-R59r4pqgeL4kCJO8kKu7s8Fqxhum&_nc_ohc=HXsEHD8Xf5cQ7kNvwEUY-tz&_nc_oc=Adn8iJWOXAOK-X-nhG0zt_ldibM_gYLetrj3OOX9nZoVuQ3JGHjT0sFAxtj6p8ohyLA&_nc_zt=23&_nc_ht=scontent.famm3-3.fna&_nc_gid=yXr_2k8AR1YlN011L4LGWQ&oh=00_AfgE2X6iI__yrICVnm3VEBdrQSsfYJcKBZM34E1ut3aY8A&oe=69155C4A" alt="جلسة علاج طبيعي">
+                </div>
+                               <div class="gallery-item">
+                    <img src="https://scontent.famm3-3.fna.fbcdn.net/v/t1.6435-9/81559118_3276971212318977_6372033696756662272_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeE4WsIf0Ly0ghg1wrAmyzjkiTllvc0msTaJOWW9zSaxNgx6qfSKTNVXxJr9ER02alOW2Pjzhj25BsYi7SjXicdl&_nc_ohc=ov__slTp9w0Q7kNvwGgd4qM&_nc_oc=Adk3tkHuJ9ZSwL_-r8BVu8XEzYTQX3jfSs8jUNvPWSVAQiwl9ub_Yd-55N_gjychaIE&_nc_zt=23&_nc_ht=scontent.famm3-3.fna&_nc_gid=LINr3pus2gkWNtW0FHHv7Q&oh=00_Afji1acGscdFDVQuK_kqxypRGcRSD9zsIhJPET7-3MCsQw&oe=6936F1BF" alt="جلسة علاج طبيعي">
+                </div>
+                                <div class="gallery-item">
+                    <img src="https://scontent.famm3-2.fna.fbcdn.net/v/t1.6435-9/30739663_2075246495824794_2424188509477666816_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHrBXYIjftOdA12JBQKRJC1byFXDAntanhvIVcMCe1qeFCBtQCbFWYpq49u0GWaWnrzsfZ9cWJsGBE1cCN7xreO&_nc_ohc=dA8PbVOJZlEQ7kNvwHNjZVc&_nc_oc=Adn11XTDTCgL_DL75Mfm20D0D_k7wCom59eUhdePVCxt3rZnyqdJNXznUParVK279Es&_nc_zt=23&_nc_ht=scontent.famm3-2.fna&_nc_gid=SM1IJS7ZM7MJf4mW0-uxCg&oh=00_AfjlBbsvCd4BQyCXxUcHBGqCfKvneTWa5PvTVpGJtJwuNw&oe=6936F3D8" alt="جلسة علاج طبيعي">
+                </div>
+                                <div class="gallery-item">
+                    <img src="https://scontent.famm3-1.fna.fbcdn.net/v/t39.30808-6/486529603_24271060862483373_4804250220485639753_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGk6aDqO2564tRCT0n4P9o3dgLmQv6Ag552AuZC_oCDnu6KDHNsCh5fwPJ3ipnrgov20nMpkxrRWkBjul0lpLbH&_nc_ohc=1bn5rBND7NMQ7kNvwHImzuI&_nc_oc=Admxerlj_9nkuc68FBFa-H2Ccnw-TSEaT29j8I9qZMOdshsYaIGwrxtnDLJ5I4nxnKY&_nc_zt=23&_nc_ht=scontent.famm3-1.fna&_nc_gid=bpTAvzLGcy25Sp0EZvQU4Q&oh=00_Afi2zJEFc9uYH-Rw4moNQW2V8hczLtQgI2ZPTbTE7jKBsw&oe=691547BA" alt="جلسة علاج طبيعي">
+                </div>
+                                <div class="gallery-item">
+                    <img src="https://scontent.famm3-3.fna.fbcdn.net/v/t39.30808-6/484107363_24165908832998577_1421208802080101170_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=3a1ebe&_nc_eui2=AeGbDrfzjxViu34GEel-tnizS-cirneXEDNL5yKud5cQM4lDbwbLVcbbVrS75CoqnU99XqxL4men933TQ-e34IKu&_nc_ohc=tgr9-3tYbV4Q7kNvwF6CtJQ&_nc_oc=AdlMsoSd1G5LFhOopdPgEL2kJaDe1FZ0jhGhzhMLK2wL5xn0ZgF12raKkdWoqw7vK5Q&_nc_zt=23&_nc_ht=scontent.famm3-3.fna&_nc_gid=Gdf8L4tBINZuU0N7mm9rTg&oh=00_AfhHHZjo_VgypaAJSMYxYauXXJEJOky5kbEN92bivY7p0A&oe=69155CD5" alt="جلسة علاج طبيعي">
+                </div>
+                                <div class="gallery-item">
+                    <img src="https://scontent.famm3-3.fna.fbcdn.net/v/t39.30808-6/471202790_9941776612505037_5960185183336908429_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHyPsYAqiBSqtJV7SR0Vw-JqnLK0GmqnT2qcsrQaaqdPbSy-OlujqbPKkM97dEHBuoOpMOoDg7rwjUTws46NJVn&_nc_ohc=1dGtyM4YbdsQ7kNvwFhSZ0v&_nc_oc=AdmLAuQJFkP7K_xbKJ70CGjqj3VGFX3ahOkFIvm8E599IAPvVEN-N5h4IHQkrTP2dFY&_nc_zt=23&_nc_ht=scontent.famm3-3.fna&_nc_gid=c8JsbG_6mIFc6uQQTsEeUw&oh=00_AfhtNJKi2pZ660GxFNAIx1ypF11_HXUlFSRU0vTT475OTA&oe=69153EF1" alt="جلسة علاج طبيعي">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الخط الزمني الجديد -->
+    <section class="timeline-section">
+        <div class="container">
+            <h2 class="timeline-title">مراحل نمو المركز</h2>
+            <p class="timeline-subtitle">رحلة تطور فيزيو ون من البداية إلى الريادة</p>
+            
+            <div class="timeline-container">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">يناير 2015</div>
+                            <h3 class="timeline-title-item">التأسيس والبداية</h3>
+                            <p class="timeline-desc">تأسيس المركز وبداية تقديم خدمات العلاج الطبيعي في عمان مع فريق مكون من 3 أخصائيين ومرافق محدودة ولكن بجودة خدمة عالية.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">مارس 2017</div>
+                            <h3 class="timeline-title-item">التوسع الأول</h3>
+                            <p class="timeline-desc">توسعة المركز وإضافة أقسام جديدة وأجهزة متطورة، وزيادة فريق العمل إلى 8 أخصائيين مع تحسين البنية التحتية للمركز.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">يونيو 2019</div>
+                            <h3 class="timeline-title-item">الاعتماد الرسمي</h3>
+                            <p class="timeline-desc">الحصول على اعتماد وزارة الصحة كمركز تميز في العلاج الطبيعي، وتوسعة نطاق الخدمات لتشمل المزيد من التخصصات العلاجية.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">سبتمبر 2022</div>
+                            <h3 class="timeline-title-item">التوسع الثاني</h3>
+                            <p class="timeline-desc">فتح فرع جديد وتوسعة نطاق الخدمات لتشمل المزيد من التخصصات، وزيادة الطاقة الاستيعابية للمركز بنسبة 150%.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">ديسمبر 2023</div>
+                            <h3 class="timeline-title-item">الريادة والتميز</h3>
+                            <p class="timeline-desc">تصدر المركز كأفضل مركز علاج طبيعي في الأردن بحسب تصنيف وزارة الصحة، وتقديم خدمات متطورة تشمل العلاج المائي والتأهيل الرياضي المتقدم.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فريق العمل -->
+    <section class="team">
+        <div class="container">
+            <h2 class="team-title">فريقنا</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-img">
+                        <img src="https://scontent.famm3-2.fna.fbcdn.net/v/t1.6435-9/187142183_4741085302574220_7954165089098606480_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEfYTHzvvrta92eDLqQH4UYpe4YqDzVGaGl7hioPNUZoRE8EqdmV-qJeWC-6ykk82AhPMDru7rtCrAUXwh8gP5z&_nc_ohc=H09v4Jr0e00Q7kNvwEnpxgU&_nc_oc=AdkoXfPy3nBQaJiFhWy_qYY_yKYs3ymmQNHjCllarwp08sDSVtoVHlKj7Y25acPCzlA&_nc_zt=23&_nc_ht=scontent.famm3-2.fna&_nc_gid=L8LAb1QLpgVAtZs1LS7nPg&oh=00_AfhBkuGKdXgd6ED5dcqkOsxIbTLAbbZg4Z93OqU3t0bZAg&oe=6936C4EA" alt="د. أحمد">
+                    </div>
+                    <h3>د. اسلام بني مرتضى </h3>
+                    <p>أخصائي العلاج الطبيعي</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-img">
+                        <img src="https://images.unsplash.com/photo-1594824947933-d0501ba2fe65?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="د. سارة">
+                    </div>
+                    <h3>د. سارة محمد</h3>
+                    <p>أخصائية تأهيل إصابات</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-img">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="د. خالد">
+                    </div>
+                    <h3>د. خالد العمري</h3>
+                    <p>أخصائي العلاج الرياضي</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- آراء العملاء -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="testimonials-title">آراء عملائنا</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "تجربة رائعة في مركز فيزيو ون، فريق محترف وخدمة ممتازة. تحسنت حالتي بشكل ملحوظ بعد عدة جلسات فقط."
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://placehold.co/50x50/2a6b8f/ffffff?text=م.ع" alt="محمد علي">
+                        <div>
+                            <h4>محمد علي</h4>
+                            <p>مريض سابق</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "أعاني من آلام الظهر المزمنة، وجربت عدة مراكز ولكن فيزيو ون كان الأفضل من حيث الخدمة والنتائج."
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://placehold.co/50x50/3fb0ac/ffffff?text=س.م" alt="سارة محمد">
+                        <div>
+                            <h4>سارة محمد</h4>
+                            <p>مريضة حالية</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "كرياضي محترف، أعتمد على مركز فيزيو ون لإعادة التأهيل بعد الإصابات. النتائج مذهلة وسريعة."
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://placehold.co/50x50/f57251/ffffff?text=ع.خ" alt="علي خالد">
+                        <div>
+                            <h4>علي خالد</h4>
+                            <p>لاعب كرة قدم</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الموقع الجغرافي - NEW -->
+    <section class="location-section" id="contact">
+        <div class="container">
+            <h2 class="location-title">موقعنا واتصل بنا</h2>
+            <div class="location-container">
+                <div class="location-info">
+                    <h3>معلومات الاتصال</h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>العنوان</h4>
+                            <p>شارع مكة 74، عمان، الأردن<br>عمان (مدينة)، محافظة العاصمة (الأردن)</p>
+                            <a href="https://maps.google.com/?q=Mecca+St.+74,+Amman,+Jordan" class="directions-btn" target="_blank">
+                                <i class="fas fa-directions"></i>
+                                الحصول على الاتجاهات
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>هاتف</h4>
+                            <p>(06) 552 6268</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>ساعات العمل</h4>
+                            <p>
+                                <strong>الأحد - الخميس:</strong> 8:30 ص - 8:00 م<br>
+                                <strong>الجمعة:</strong> 8:30 ص - 6:00 م<br>
+                                <strong>السبت:</strong> 9:00 ص - 5:00 م
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>البريد الإلكتروني</h4>
+                            <p>info@physioone.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h4>موقع فيزيو ون</h4>
+                        <p>شارع مكة 74، عمان<br>محافظة العاصمة، الأردن</p>
+                        <a href="https://maps.google.com/?q=Mecca+St.+74,+Amman,+Jordan" class="directions-btn" target="_blank">
+                            <i class="fas fa-directions"></i>
+                            عرض على الخريطة
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دعوة للعمل -->
+    <section class="cta">
+        <div class="container">
+            <h2>احجز موعدك الآن</h2>
+            <p>لا تترك الألم يقيد حياتك، تواصل معنا اليوم وابدأ رحلة التعافي مع أفضل أخصائيي العلاج الطبيعي في الأردن.</p>
+            <a href="#contact" class="btn">اتصل بنا</a>
+        </div>
+    </section>
+
+    <!-- أزرار وسائل التواصل الاجتماعي -->
+    <div class="social-media">
+        <div class="social-btn whatsapp" onclick="window.location.href='tel:+96265526268';">
+            <i class="fab fa-whatsapp"></i>
+        </div>
+        <div class="social-btn facebook" onclick="window.open('https://facebook.com/physioone', '_blank');">
+            <i class="fab fa-facebook-f"></i>
+        </div>
+        <div class="social-btn instagram" onclick="window.open('https://instagram.com/physioone', '_blank');">
+            <i class="fab fa-instagram"></i>
+        </div>
+    </div>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> شارع مكة 74، عمان، الأردن</p>
+                <p><i class="fas fa-phone"></i> (06) 552 6268</p>
+                <p><i class="fas fa-envelope"></i> info@physioone.com</p>
+            </div>
+            <p>© 2023 فيزيو ون. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // تبديل الوضع الليلي والنهاري
+        const themeToggle = document.getElementById('checkbox');
+        const body = document.body;
+        
+        // التحقق من وجود تفضيل مسبق
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            themeToggle.checked = false;
+        } else {
+            themeToggle.checked = true;
+        }
+        
+        themeToggle.addEventListener('change', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+
+        // تأثير التمرير السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // تأثيرات ظهور الخط الزمني عند التمرير
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateX(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        timelineItems.forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
